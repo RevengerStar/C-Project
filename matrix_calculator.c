@@ -14,6 +14,8 @@ int main() {
         printf("Enter your choice: ");
         scanf("%d", &choice);
 
+        FILE *fp;
+        fp = fopen("matrix_log.txt", "a");   // Log file for all operations
 
         // ADDITION
         if (choice == 1) {
@@ -39,10 +41,15 @@ int main() {
                     C[i][j] = A[i][j] + B[i][j];
 
             printf("\nResult (A + B):\n");
+            fprintf(fp, "\n=== MATRIX ADDITION ===\n");
+
             for (int i = 0; i < m; i++) {
-                for (int j = 0; j < n; j++)
+                for (int j = 0; j < n; j++) {
                     printf("%d ", C[i][j]);
+                    fprintf(fp, "%d ", C[i][j]);   // Write to file
+                }
                 printf("\n");
+                fprintf(fp, "\n");
             }
         }
 
@@ -71,10 +78,15 @@ int main() {
                     C[i][j] = A[i][j] - B[i][j];
 
             printf("\nResult (A - B):\n");
+            fprintf(fp, "\n=== MATRIX SUBTRACTION ===\n");
+
             for (int i = 0; i < m; i++) {
-                for (int j = 0; j < n; j++)
+                for (int j = 0; j < n; j++) {
                     printf("%d ", C[i][j]);
+                    fprintf(fp, "%d ", C[i][j]);   // Write to file
+                }
                 printf("\n");
+                fprintf(fp, "\n");
             }
         }
 
@@ -91,6 +103,7 @@ int main() {
 
             if (n != p) {
                 printf("\nMultiplication NOT possible (Columns of A != Rows of B)\n");
+                fprintf(fp, "\nMultiplication failed due to size mismatch.\n");
             }
 
             else {
@@ -115,10 +128,15 @@ int main() {
                     }
 
                 printf("\nResult (A × B):\n");
+                fprintf(fp, "\n=== MATRIX MULTIPLICATION ===\n");
+
                 for (int i = 0; i < m; i++) {
-                    for (int j = 0; j < q; j++)
+                    for (int j = 0; j < q; j++) {
                         printf("%d ", C[i][j]);
+                        fprintf(fp, "%d ", C[i][j]);   // Write to file
+                    }
                     printf("\n");
+                    fprintf(fp, "\n");
                 }
             }
         }
@@ -126,11 +144,14 @@ int main() {
 
         else if (choice == 4) {
             printf("\nExiting...\n");
+            fprintf(fp, "\nProgram exited.\n");
         }
 
         else {
             printf("\nInvalid choice! Try again.\n");
         }
+
+        fclose(fp);
 
     } while (choice != 4);
 
